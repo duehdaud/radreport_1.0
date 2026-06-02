@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RadReport Pro - 영상의학과 판독문 관리 시스템</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header>
+    <div class="logo-section">
+      <!-- Clinical ECG/Pulse Wave Logo -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+      </svg>
+      <h1>RadReport Pro</h1>
+      <span>v1.2.0</span>
+    </div>
+    
+    <div class="header-controls">
+      <!-- Active Doctor Profile -->
+      <div class="user-profile" id="user-profile-trigger" style="cursor: pointer;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-cyan);">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <div class="user-profile-info">
+          <div class="user-profile-name" id="hdr-doc-name">Dr. 안티그라비티</div>
+          <div class="user-profile-title" id="hdr-doc-dept">영상의학과 전문의</div>
+        </div>
+      </div>
+
+      <!-- Theme & Settings Controls -->
+      <button class="theme-toggle" id="theme-toggle-btn" title="테마 변경 (다크/라이트)">
+        <!-- Moon Icon -->
+        <svg id="theme-icon-dark" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <!-- Sun Icon (Hidden by default) -->
+        <svg id="theme-icon-light" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+
+      <button class="btn-settings" id="settings-btn" title="설정 (매크로/서명)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Turnaround & Stats Ribbon -->
+  <div class="stats-ribbon">
+    <div class="stat-item">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <polyline points="10 9 9 9 8 9"/>
+      </svg>
+      <span>오늘 대기 연구:</span>
+      <span class="stat-value" id="stat-to-read">0</span>건
+    </div>
+    <div class="stat-item">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--status-draft);">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+      <span>작성 중 임시저장:</span>
+      <span class="stat-value" id="stat-drafts" style="color: var(--status-draft);">0</span>건
+    </div>
+    <div class="stat-item">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--status-approved);">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+        <polyline points="22 4 12 14.01 9 11.01"/>
+      </svg>
+      <span>완료 및 서명 완료:</span>
+      <span class="stat-value" id="stat-approved" style="color: var(--status-approved);">0</span>건
+    </div>
+    <div class="stat-item">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #a855f7;">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <span>평균 판독 속도 (TAT):</span>
+      <span class="stat-value" id="stat-tat" style="color: #a855f7;">-</span>
+    </div>
+  </div>
+
+  <!-- Main Workstation Layout -->
+  <div class="app-container">
+    
+    <!-- 1. PATIENT WORKLIST PANEL (LEFT) -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          판독 워크리스트
+        </div>
+        <button class="btn btn-secondary" id="add-patient-btn" style="padding: 4px 8px; font-size: 0.7rem; border-radius: 4px;">
+          + 환자 추가
+        </button>
+      </div>
+      
+      <div class="worklist-filters">
+        <!-- Search -->
+        <div class="search-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="worklist-search" placeholder="환자 이름, ID, 검사명...">
+        </div>
+        
+        <!-- Filter Tabs: Modality -->
+        <div class="filter-tags" id="modality-filters">
+          <div class="filter-tag active" data-modality="ALL">ALL</div>
+          <div class="filter-tag" data-modality="CR">CR (X-ray)</div>
+          <div class="filter-tag" data-modality="CT">CT</div>
+          <div class="filter-tag" data-modality="MR">MRI</div>
+        </div>
+
+        <!-- Filter Tabs: Status -->
+        <div class="filter-tags" id="status-filters">
+          <div class="filter-tag active" data-status="ALL">모든 상태</div>
+          <div class="filter-tag" data-status="To Read">미판독</div>
+          <div class="filter-tag" data-status="Draft">임시저장</div>
+          <div class="filter-tag" data-status="Approved">서명완료</div>
+        </div>
+      </div>
+
+      <!-- Worklist Content -->
+      <div class="worklist-content" id="worklist-list-container">
+        <!-- Dyn. populated via Javascript -->
+      </div>
+    </div>
+
+    <!-- 2. STRUCTURED REPORT EDITOR PANEL (CENTER) -->
+    <div class="panel" style="grid-column: span 1;">
+      <div class="panel-header">
+        <div class="panel-title">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+          판독문 에디터
+        </div>
+      </div>
+      
+      <div class="editor-controls">
+        <div class="template-selector-wrapper">
+          <label for="template-select">판독 템플릿:</label>
+          <select id="template-select" class="select-template">
+            <option value="">-- 직접 입력 / 템플릿 선택 --</option>
+            <!-- Dyn. populated -->
+          </select>
+        </div>
+        <button class="btn btn-secondary" id="save-template-btn" title="현재 작성 내용을 커스텀 템플릿으로 저장" style="padding: 6px 10px; font-size: 0.75rem; border-radius: 6px;">
+          템플릿 저장
+        </button>
+      </div>
+
+      <div class="editor-form" id="editor-form-element">
+        <!-- Patient Info Summary in Editor -->
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;">
+          <div><span style="color: var(--text-secondary); font-size: 0.75rem;">환자:</span> <strong id="edit-patient-info" style="font-size: 0.85rem; color: var(--accent-cyan);">-</strong></div>
+          <div><span style="color: var(--text-secondary); font-size: 0.75rem;">ID:</span> <span id="edit-patient-id" style="font-size: 0.85rem; font-family: var(--font-mono);">-</span></div>
+          <div><span style="color: var(--text-secondary); font-size: 0.75rem;">검사명:</span> <span id="edit-study-name" style="font-size: 0.85rem;">-</span></div>
+        </div>
+
+        <div class="form-field">
+          <label for="input-study-name">검사명 (Study Name)</label>
+          <input type="text" id="input-study-name" placeholder="검사 상세명을 입력하세요">
+        </div>
+
+        <div class="form-field">
+          <label for="input-clinical-info">임상 정보 (Clinical Info)</label>
+          <input type="text" id="input-clinical-info" placeholder="증상, 기왕력, 의뢰 소견 등">
+        </div>
+
+        <div class="form-field">
+          <label for="input-comparison">비교 판독 (Comparison)</label>
+          <input type="text" id="input-comparison" placeholder="이전 검사와 비교 사항">
+        </div>
+
+        <div class="form-field findings">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <label for="input-findings">판독 소견 (Findings)</label>
+            <div class="macros-guide">매크로 자동 완성: 단어 입력 후 <kbd style="background: rgba(255,255,255,0.1); border: 1px solid var(--border); padding: 1px 4px; border-radius: 3px; font-family: var(--font-sans);">Space</kbd> 키</div>
+          </div>
+          <textarea id="input-findings" placeholder="소견 사항을 입력하거나 우측의 스키마를 클릭해 소견을 추가하세요..."></textarea>
+        </div>
+
+        <div class="form-field impression">
+          <label for="input-impression">결론 (Impression)</label>
+          <textarea id="input-impression" placeholder="최종 판독 결론을 작성하세요..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. VISUAL SCHEMA & REPORT PREVIEW PANEL (RIGHT) -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          어시스턴트 & 실시간 미리보기
+        </div>
+      </div>
+
+      <div class="right-sidebar-content">
+        
+        <!-- Diagnostic Interactive Schema Visualizer -->
+        <div class="visualizer-container">
+          <div class="visualizer-title">
+            <span>판독 어시스트 스키마</span>
+            <span id="visualizer-active-type" style="color: var(--text-secondary); text-transform: uppercase;">Chest PA</span>
+          </div>
+          <div class="visualizer-canvas-wrapper" id="visualizer-container">
+            <!-- Chest PA SVG Scheme by default -->
+            <!-- We will replace/populate via Javascript based on modality -->
+          </div>
+          <div style="font-size: 0.65rem; color: var(--text-muted); width: 100%; text-align: center;">
+            그림 속의 핫스팟 영역(폐야, 뇌 부위 등)을 클릭하여 해당 판독 구문을 소견에 삽입하세요.
+          </div>
+        </div>
+
+        <!-- Document Preview Screen -->
+        <div class="preview-wrapper" id="preview-wrapper-card">
+          <div class="preview-document" id="print-area">
+            <!-- Head -->
+            <div class="preview-document-header">
+              <div class="preview-document-hospital" id="prev-hosp-name">MEDIPLEX MEDICAL CENTER</div>
+              <div class="preview-document-title">RADIOLOGY READING REPORT</div>
+            </div>
+
+            <!-- Patient Metadata -->
+            <div class="preview-document-meta">
+              <div><strong>Patient ID:</strong> <span id="prev-pt-id">-</span></div>
+              <div><strong>Name:</strong> <span id="prev-pt-name">-</span></div>
+              <div><strong>Age / Gender:</strong> <span id="prev-pt-age-gender">-</span></div>
+              <div><strong>Study Date:</strong> <span id="prev-study-date">-</span></div>
+              <div><strong>Study Name:</strong> <span id="prev-study-name">-</span></div>
+              <div><strong>Accession No:</strong> <span id="prev-acc-no">-</span></div>
+            </div>
+
+            <!-- Report Body -->
+            <div>
+              <div class="preview-section-title">CLINICAL INFORMATION</div>
+              <div class="preview-section-content" id="prev-clinical-info">-</div>
+
+              <div class="preview-section-title">COMPARISON</div>
+              <div class="preview-section-content" id="prev-comparison">None.</div>
+
+              <div class="preview-section-title">FINDINGS</div>
+              <div class="preview-section-content" id="prev-findings">-</div>
+
+              <div class="preview-section-title">IMPRESSION</div>
+              <div class="preview-section-content" id="prev-impression">-</div>
+            </div>
+
+            <!-- Footer / Signature -->
+            <div class="preview-signature-block">
+              <div>Reported By:</div>
+              <div style="font-weight: 700; font-size: 0.85rem;" id="prev-signature-name">Dr. 안티그라비티 (영상의학과 전문의)</div>
+              <div style="color: #64748b; font-size: 0.65rem; margin-top: 2px;" id="prev-signature-time">Approved Date: -</div>
+            </div>
+          </div>
+
+          <!-- Locked Overlay (When Report Approved) -->
+          <div class="preview-locked-overlay">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--status-approved)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <h3 style="font-weight: 600;">서명 및 승인 완료됨</h3>
+            <p style="font-size: 0.75rem; color: var(--text-secondary);">해당 판독문은 수정 불가능한 잠금 상태입니다.</p>
+            <button class="btn btn-secondary" id="unlock-report-btn" style="margin-top: 8px; padding: 4px 10px; font-size: 0.7rem;">잠금 해제</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Panel Buttons -->
+      <div class="actions-grid">
+        <button class="btn btn-secondary" id="save-draft-btn">임시 저장</button>
+        <button class="btn btn-success" id="approve-btn">서명 및 승인</button>
+        <button class="btn btn-secondary btn-full" id="copy-clipboard-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          클립보드로 복사
+        </button>
+        <button class="btn btn-secondary btn-full" id="print-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          판독 인쇄 / PDF 저장
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD PATIENT -->
+  <div class="modal-overlay" id="add-patient-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size: 0.95rem; font-weight: 700;">새 검사 환자 등록</h3>
+        <button class="theme-toggle" id="close-add-patient-modal" style="border: none; padding: 4px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label for="new-pt-name">환자명</label>
+          <input type="text" id="new-pt-name" placeholder="예: 김철수">
+        </div>
+        <div class="form-group-row">
+          <div class="form-field">
+            <label for="new-pt-age">나이</label>
+            <input type="number" id="new-pt-age" placeholder="예: 45">
+          </div>
+          <div class="form-field">
+            <label for="new-pt-gender">성별</label>
+            <select id="new-pt-gender" class="select-template" style="height: 38px;">
+              <option value="M">남성 (M)</option>
+              <option value="F">여성 (F)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="new-pt-modality">검사 장비 (Modality)</label>
+          <select id="new-pt-modality" class="select-template" style="height: 38px;">
+            <option value="CR">CR (Chest/Bony X-ray)</option>
+            <option value="CT">CT (전산화단층촬영)</option>
+            <option value="MR">MR (자기공명영상)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="new-study-name-input">검사명</label>
+          <input type="text" id="new-study-name-input" placeholder="예: Chest PA">
+        </div>
+        <div class="form-field">
+          <label for="new-clinical-info-input">의뢰 임상 정보</label>
+          <input type="text" id="new-clinical-info-input" placeholder="예: Cough / Fever">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancel-add-patient">취소</button>
+        <button class="btn btn-primary" id="save-add-patient">등록하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS & MACRO CONFIG -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 style="font-size: 0.95rem; font-weight: 700;">사용자 서명 및 매크로 설정</h3>
+        <button class="theme-toggle" id="close-settings-modal" style="border: none; padding: 4px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h4 style="font-size: 0.85rem; border-left: 3px solid var(--accent-cyan); padding-left: 6px; margin-bottom: 8px;">1. 판독 전문의 정보 및 서명</h4>
+        
+        <div class="form-field">
+          <label for="settings-hosp-name">병원/기관 이름</label>
+          <input type="text" id="settings-hosp-name" value="MEDIPLEX MEDICAL CENTER">
+        </div>
+        
+        <div class="form-group-row">
+          <div class="form-field">
+            <label for="settings-doc-name">의사 성명</label>
+            <input type="text" id="settings-doc-name" value="안티그라비티">
+          </div>
+          <div class="form-field">
+            <label for="settings-doc-dept">직인/직급</label>
+            <input type="text" id="settings-doc-dept" value="영상의학과 전문의">
+          </div>
+        </div>
+
+        <h4 style="font-size: 0.85rem; border-left: 3px solid var(--accent-cyan); padding-left: 6px; margin-top: 12px; margin-bottom: 8px;">2. 단축 매크로(Shorthand Abbreviation) 사전</h4>
+        <div style="font-size: 0.7rem; color: var(--text-muted); margin-bottom: 8px;">
+          에디터 판독소견 창에서 단축 코드 입력 후 <strong>Space</strong>키를 누르면 자동 치환됩니다.
+        </div>
+        
+        <div class="settings-list" id="settings-macros-container" style="max-height: 200px; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 8px;">
+          <!-- Dyn. populated macros list rows -->
+        </div>
+        <button class="btn btn-secondary" id="add-new-macro-row-btn" style="margin-top: 6px; font-size: 0.75rem; align-self: flex-start; padding: 4px 8px;">
+          + 단축키 행 추가
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancel-settings">취소</button>
+        <button class="btn btn-primary" id="save-settings">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Overlay Container -->
+  <div class="toast-container" id="toast-overlay-container"></div>
+
+  <!-- Application Logic -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
